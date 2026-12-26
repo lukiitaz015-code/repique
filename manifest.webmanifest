@@ -1,0 +1,19 @@
+{
+  "id": "bravios",
+  "name": "Bravíos",
+  "short_name": "Bravíos",
+  "description": "Juego de acción en 3D: diez héroes, cuatro mapas y un dragón.",
+  "lang": "es",
+  "start_url": "jugar.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "background_color": "#2b1238",
+  "theme_color": "#2b1238",
+  "categories": ["games"],
+  "icons": [
+    { "src": "img/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
