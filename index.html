@@ -58,7 +58,7 @@ footer{color:var(--cream);text-align:center;padding:44px 18px 54px;display:grid;
 </header>
 <main>
 <section class="night band"><div class="in see">
-  <div><h2>Pegá, esquivá y encadená</h2><p class="lead">Cada clase tiene quince poderes y una súper: elegís cuatro y armás tu build. Si usás dos poderes seguidos en el orden justo, sale uno más fuerte.</p></div>
+  <div><h2>Pegá, esquivá y encadená</h2><p class="lead">Cada clase tiene quince poderes y una súper: elegís cuatro y armás tu build. Si usás dos poderes seguidos en el orden justo, sale un combo que pega más. Arrancás con Guerrero, Cazadora y Maga; al resto lo comprás con monedas que ganás jugando.</p></div>
   <video autoplay muted loop playsinline poster="img/pantano.jpg" aria-label="Video del juego: varias clases usan sus poderes"><source src="img/juego.mp4" type="video/mp4"></video>
 </div></section>
 <section class="stage band" id="heroes"><div class="in">
@@ -104,7 +104,7 @@ footer{color:var(--cream);text-align:center;padding:44px 18px 54px;display:grid;
   const show = (k) => { id = k; const c = D[k]; press($('#pick'), ids.indexOf(k)); $('.stage').style.setProperty('--c', c.c); $('#n').textContent = c.n; $('#rol').textContent = c.rol; $('#l').textContent = c.l;
     $('#st').innerHTML = ['Vida', 'Daño', 'Velocidad', 'Alcance'].map((n, i) => `<div><dt>${n}</dt><dd role="img" aria-label="${c.st[i]} de 5"><i style="width:${c.st[i] * 20}%"></i></dd></div>`).join('');
     $('#kit').innerHTML = c.k.map(([q, n, t, e, d]) => `<li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="${d}"/></svg><span><b>${n}</b><small>${t}</small></span><em>${q === 'R' ? 'Súper' : e}</em></li>`).join('');
-    $('#ir').textContent = `Jugar con ${c.n}`; $('#ir').href = `jugar.html?clase=${k}`;
+    $('#ir').textContent = ['guerrero', 'cazadora', 'maga'].includes(k) ? `Jugar con ${c.n}` : `Ver a ${c.n} en el juego`; $('#ir').href = `jugar.html?clase=${k}`;
     $('#rail').innerHTML = [[k, 'Original'], ...c.t].map(([f, n]) => `<li><button type="button" title="${n}"><img src="img/h/${f}.webp" alt="${n}"></button></li>`).join(''); wear(0); };
   $('#pick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(ids[[...$('#pick').querySelectorAll('button')].indexOf(b)]); });
   $('#rail').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) wear([...$('#rail').querySelectorAll('button')].indexOf(b)); });
