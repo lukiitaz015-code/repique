@@ -1,5 +1,5 @@
 // Guarda el sitio para jugar sin internet. Con conexión siempre busca primero la versión nueva.
-const CACHE = 'bravios-774f6a286e', FILES = ['./', 'jugar.html', 'manifest.webmanifest', 'img/icono-192.png', 'img/icono-512.png'];
+const CACHE = 'bravios-126aeb24ca', FILES = ['./', 'jugar.html', 'manifest.webmanifest', 'img/icono-192.png', 'img/icono-512.png'];
 // algunos servidores sirven /jugar.html como /jugar: se guarda siempre con el mismo nombre
 const key = (u) => { const p = new URL(u, self.registration.scope); return p.origin + p.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, ''); };
 // una respuesta que vino de una redirección no se puede usar para abrir una página: se copia limpia
